@@ -76,6 +76,7 @@ html_title = "furo template"
 html_last_updated_fmt = ''
 html_css_files = [
         "footer.css",
+        "version-language-selector.css",
 ]
 html_theme_options = {
     # github config here,
