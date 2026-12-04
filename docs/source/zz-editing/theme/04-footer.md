@@ -70,18 +70,20 @@ the copyright line and the links under it are **not** a furo option. they come f
 
 {%- block footer -%}
 {{ super() }}
+{%- if builder != 'epub' -%}
 <div class="footer-contribute">
   <ul>
     <li><a href="https://github.com/brucekomike/furo-embeded">use this template</a></li>
     <li><a href="https://yourcustomlink.invalid">Your Custom Link</a></li>
   </ul>
 </div>
+{%- endif -%}
 {%- endblock footer -%}
 ```
 
 edit the `<li>` entries to taste — this is where an ICP number or a privacy link goes. the styling for it is in `_static/footer.css`.
 
-`{{ super() }}` keeps furo's own footer, so the copyright and "last updated" lines survive.
+`{{ super() }}` keeps furo's own footer, so the copyright and "last updated" lines survive. wrapping `.footer-contribute` in `{%- if builder != 'epub' -%}` keeps those web-only links out of epub builds (and `setup(app)` in `conf.py` strips `footer.css` from epub as well).
 
 ## upstream
 [furo: changing footer icons](https://pradyunsg.me/furo/customisation/footer/)

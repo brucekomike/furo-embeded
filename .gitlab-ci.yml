@@ -33,3 +33,27 @@ build_docs:
       - html-docs
     expire_in: 1 week
 
+build_ebook:
+  stage: build
+  tags:
+    - ubuntu 24.04
+    - shared
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended latexmk graphviz
+    - python3 -m venv .venv
+    - source .venv/bin/activate
+    - pip install -r docs/requirements.txt
+  script:
+    - cd docs
+    - make epub
+    - make latexpdf
+    - mkdir -p ../ebook-dist
+    - cp build/epub/*.epub ../ebook-dist/
+    - cp build/latex/*.pdf ../ebook-dist/
+  artifacts:
+    paths:
+      - ebook-dist
+    expire_in: 1 month
+  rules:
+    - if: $CI_COMMIT_TAG
+

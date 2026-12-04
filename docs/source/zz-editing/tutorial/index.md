@@ -9,4 +9,5 @@ the steps to use this template is described in this section.
 03-tweaks
 04-building
 05-github-pages
+06-ebook-pdf
 ```

@@ -2,6 +2,7 @@
 
 {%- block footer -%}
 {{ super() }}
+{%- if builder != 'epub' -%}
 <div class="footer-contribute">
   <ul>
     <li>
@@ -12,4 +13,5 @@
    </li>
   </ul>
 </div>
+{%- endif -%}
 {%- endblock footer -%}

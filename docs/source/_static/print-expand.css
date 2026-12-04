@@ -1,0 +1,38 @@
+/* Expand interactive widgets when printing HTML to PDF (browser / WeasyPrint) */
+@media print {
+  /* Expand all sphinx-design & sphinx-inline-tabs panels */
+  .sd-tab-input,
+  .tab-input {
+    display: none !important;
+  }
+
+  .sd-tab-label,
+  .tab-label {
+    display: block !important;
+    width: 100% !important;
+    font-weight: 700 !important;
+    border: none !important;
+    border-bottom: 1px solid #ccc !important;
+    margin-top: 0.75em !important;
+    padding: 0.25em 0 !important;
+  }
+
+  .sd-tab-content,
+  .tab-content {
+    display: block !important;
+    border: none !important;
+    padding: 0.5em 0 0.75em 0.75em !important;
+  }
+
+  /* Flatten horizontal card carousels */
+  .sd-cards-carousel,
+  .sd-card-carousel {
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  /* Hide interactive-only copy buttons */
+  button.copybtn {
+    display: none !important;
+  }
+}
